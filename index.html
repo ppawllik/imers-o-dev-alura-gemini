@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutPédia - A Enciclopédia do Futebol</title>
+    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1>Fut<span>Pédia</span></h1>
+        </div>
+        
+        <nav>
+            <button class="nav-btn active" onclick="mudarAba('explorar')">Explorar</button>
+            <button class="nav-btn" onclick="mudarAba('game')">Gincana</button>
+            <button class="nav-btn" onclick="mudarAba('tabelas')">Brasileirão</button>
+            <button class="nav-btn" onclick="mudarAba ('futebolEuropeu')">Futebol Europeu</button>
+            <button class="nav-bola-ouro" onclick="mudarAba ('bolaDeOuro')">Bola de Ouro</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="explorar" class="section-content active">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h2>Base de Conhecimento</h2>
+                <p>Digite o nome de um jogador, time ou termo (ex: "Pelé", "Marta", "Bola de Ouro")</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="campo-pesquisa" placeholder="O que você procura?">
+                <button class="search-btn" onclick="pesquisar()">Pesquisar</button>
+            </div>
+
+            <div id="resultados-pesquisa" class="resultados-pesquisa">
+                <div style="grid-column: 1/-1; text-align: center; color: #666;">
+                    Os resultados aparecerão aqui...
+                </div>
+            </div>
+        </section>
+
+        <section id="game" class="section-content">
+            <div class="placar">Gol: <span id="score-player">0</span> x <span id="score-pc">0</span> :Goleiro</div>
+            
+            <div class="game-container">
+                <div class="trave"></div>
+                <div class="goleiro" id="goleiro"></div>
+                <div class="bola" id="bola"></div>
+            </div>
+
+            <div class="controles-jogo">
+                <h3>Escolha onde chutar:</h3>
+                <button class="btn-chute" onclick="chutar('esquerda')">← Canto Esquerdo</button>
+                <button class="btn-chute" onclick="chutar('centro')">↑ Centro</button>
+                <button class="btn-chute" onclick="chutar('direita')">Canto Direito →</button>
+                <p id="narracao" style="margin-top: 15px; color: var(--primary-color); min-height: 20px;">Prepare-se para o chute!</p>
+            </div>
+        </section>
+
+        <section id="tabelas" class="section-content">
+            <div class="container-tabelas">
+                <div class="coluna-tabela">
+                    <h2 style="margin-bottom: 1rem; color: var(--primary-color);">Tabela Brasileirão</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <iframe src="https://widget.api-futebol.com.br/render/widget_41b6c71ae31010e8" title="API Futebol - Widget" height="800" style="border:1px solid #E5E7EB;border-radius:0.375rem;background:transparent;width:100%;height:800px;" loading="lazy" referrerpolicy="unsafe-url" sandbox="allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation allow-popups-to-escape-sandbox"></iframe>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="coluna-destaques">
+                    <h2 style="margin-bottom: 1rem; color: var(--primary-color);">Jogadores em Destaque</h2>
+                    <div class="lista-jogadores">
+                        <div class="card-jogador">
+                            <div class="foto-jogador" style="background-image: url('https://imagens.cruzeiro.com.br/Elenco/Thumb/Masculino/Kaio_Jorge_bpedit.png');"></div>
+                            <div class="info-jogador">
+                                <h3>Kaio Jorge</h3>
+                                <p><strong>Clube:</strong> Cruzeiro</p>
+                                <p><strong>Gols:</strong> 19</p>
+                            </div>
+                        </div>
+                        <div class="card-jogador">
+                            <div class="foto-jogador" style="background-image: url('https://images.flamengo.com.br/public/images/players/6/1756835991.png');"></div>
+                            <div class="info-jogador">
+                                <h3>Giorgian Arrascaeta</h3>
+                                <p><strong>Clube:</strong> Flamengo</p>
+                                <p><strong>Gols:</strong> 17</p>
+                            </div>
+                        </div>
+                        <div class="card-jogador">
+                            <div class="foto-jogador" style="background-image: url('https://sep-bucket-prod.s3.amazonaws.com/wp-content/uploads/2025/03/VITOR-ROQUE.png');"></div>
+                            <div class="info-jogador">
+                                <h3>Vitor Roque</h3>
+                                <p><strong>Clube:</strong> Palmeiras</p>
+                                <p><strong>Gols:</strong> 16</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sobre-campeonato">
+                        <h3>Sobre o Campeonato Brasileiro</h3>
+                        <p>O Campeonato Brasileiro de Futebol, conhecido como Brasileirão, é a principal competição de clubes do Brasil. A primeira edição com o nome de Campeonato Brasileiro ocorreu em 1971, mas a CBF unificou os títulos da Taça Brasil e do Torneio Roberto Gomes Pedrosa, considerando-os como campeonatos nacionais desde 1959.</p>
+                    </div>
+                    <div class="zonas">
+                        <h3>Zonas</h3>
+                        <p><button class="cor-do-botao1"></button>Azul Libertadores</p>
+                        <p><button class="cor-do-botao2"></button>Laranja Pré Libertadores</p>
+                        <p><button class="cor-do-botao3"></button>Verde Sulamericana</p>
+                        <p><button class="cor-do-botao4"></button>Vermelho Rebaixamento</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 3rem; margin-bottom: 1rem; color: var(--primary-color);">Curiosidades Rápidas</h2>
+            <div class="container-curiosidades">
+                <div class="card-curiosidade">
+                    <div class="face front">
+                        <img class="img-curiosidade img1"
+                              src="https://imagenes.elpais.com/resizer/v2/62BHL4MYQS6BUJXUIH76F7GOAI.jpg?auth=0a8aabae98703b4d33a1800012847563c90e3438a5d8bd9a332eb3c538d1ec20&width=1960&height=1103&smart=true">
+                        <p class="text-capa2">Maior Público da História</p>
+                    </div>
+                    <div class="face back">
+                        <h2 class="card-back-title">Maior Público</h2>
+                        <p class="card-back-text">Em 16 de julho de 1950, o futebol viveu seu capítulo mais grandioso.
+                            No Maracanã, recém-inaugurado e colossal, uma multidão esmagadora tomou cada espaço possível 
+                            para assistir à final da Copa do Mundo: Brasil x Uruguai.
+                            
+                            Foram 199.854 pessoas oficialmente registradas, mas relatos da época afirmam que o número real 
+                            pode ter ultrapassado 220 mil torcedores — o maior público da história do esporte.
+                            Era mais do que um jogo: era uma celebração nacional, uma explosão de esperança coletiva.
+                            
+                            Mas ali também nasceu um dos momentos mais dramáticos do futebol: o Maracanaço.
+                            Em silêncio absoluto, milhões testemunharam o Brasil perder por 2 a 1.
+                            A alegria virou choque, e o choque virou lenda.
+                            
+                            Esse dia permanece como um dos eventos mais impactantes e simbólicos já vividos no esporte — 
+                            o dia em que o mundo coube dentro de um estádio.</p>
+                    </div>
+                </div>
+            </div>
+      </section>
+
+<section id="futebolEuropeu" class="section-content">
+
+    <h2 class="titulo-futebol-europeu">Futebol Europeu</h2>
+
+    <div class="intro-europeu">
+        <p>O futebol europeu é o centro das maiores ligas, clubes, craques e competições do mundo. Aqui está um panorama rápido do que faz a Europa ser o coração do futebol moderno.</p>
+    </div>
+
+<h3 class="titulo-verde">Principais Ligas da Europa</h3>
+
+<div class="ligas-grid-fixa">
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://logos-world.net/wp-content/uploads/2023/02/Premier-League-Symbol.png " alt="Premier League">
+        <div>
+            <h4 class="liga-title">Premier League</h4>
+            <p class="liga-desc">Inglaterra — liga forte, rica e competitiva.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/LaLiga_EA_Sports_2023_Vertical_Logo.svg/1200px-LaLiga_EA_Sports_2023_Vertical_Logo.svg.png " alt="La Liga">
+        <div>
+            <h4 class="liga-title">La Liga</h4>
+            <p class="liga-desc">Espanha — casa do Barça e Real Madrid.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Serie_A.png/2048px-Serie_A.png " alt="Serie A">
+        <div>
+            <h4 class="liga-title">Serie A</h4>
+            <p class="liga-desc">Itália — tradição tática e defesas históricas.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/pt/f/f9/Bundesliga_logo_%282017%29.png" alt="Bundesliga">
+        <div>
+            <h4 class="liga-title">Bundesliga</h4>
+            <p class="liga-desc">Alemanha — grandes estádios e muita torcida.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Ligue_1_2024_Logo.png " alt="Ligue 1">
+        <div>
+            <h4 class="liga-title">Ligue 1</h4>
+            <p class="liga-desc">França — celeiro de jovens talentos.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal liga-mais-horizontal">
+        <div class="mais-box-horizontal">+</div>
+        <div>
+            <h4 class="liga-title">+ Muitas Outras</h4>
+            <p class="liga-desc">Portugal, Holanda, Turquia, Bélgica e mais.</p>
+        </div>
+    </div>
+</div>
+
+
+<section id="futebolEuropeu" class="section-content">
+
+    <h2 class="titulo-futebol-europeu">Futebol Europeu</h2>
+
+    <div class="intro-europeu">
+        <p>O futebol europeu é o centro das maiores ligas, clubes, craques e competições do mundo. Aqui está um panorama rápido do que faz a Europa ser o coração do futebol moderno.</p>
+    </div>
+
+<h3 class="titulo-verde">Principais Ligas da Europa</h3>
+
+<div class="ligas-grid-fixa">
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://logos-world.net/wp-content/uploads/2023/02/Premier-League-Symbol.png " alt="Premier League">
+        <div>
+            <h4 class="liga-title">Premier League</h4>
+            <p class="liga-desc">Inglaterra — liga forte, rica e competitiva.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/LaLiga_EA_Sports_2023_Vertical_Logo.svg/1200px-LaLiga_EA_Sports_2023_Vertical_Logo.svg.png " alt="La Liga">
+        <div>
+            <h4 class="liga-title">La Liga</h4>
+            <p class="liga-desc">Espanha — casa do Barça e Real Madrid.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Serie_A.png/2048px-Serie_A.png " alt="Serie A">
+        <div>
+            <h4 class="liga-title">Serie A</h4>
+            <p class="liga-desc">Itália — tradição tática e defesas históricas.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/pt/f/f9/Bundesliga_logo_%282017%29.png" alt="Bundesliga">
+        <div>
+            <h4 class="liga-title">Bundesliga</h4>
+            <p class="liga-desc">Alemanha — grandes estádios e muita torcida.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal">
+        <img class="liga-logo-horizontal" src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Ligue_1_2024_Logo.png " alt="Ligue 1">
+        <div>
+            <h4 class="liga-title">Ligue 1</h4>
+            <p class="liga-desc">França — celeiro de jovens talentos.</p>
+        </div>
+    </div>
+
+    <div class="liga-card-horizontal liga-mais-horizontal">
+        <div class="mais-box-horizontal">+</div>
+        <div>
+            <h4 class="liga-title">+ Muitas Outras</h4>
+            <p class="liga-desc">Portugal, Holanda, Turquia, Bélgica e mais.</p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+    <div class="topo-champions">
+        <h3 class="titulo-verde">A Maior Competição: Champions League</h3>
+        <p class="texto-europeu">A UEFA Champions League é o maior torneio de clubes do planeta, reunindo os times mais fortes da Europa desde 1955.</p>
+    </div>
+        <div class="tabelona-champions">
+        <iframe src="https://widget.api-futebol.com.br/render/widget_4361dca0aba8e71c" title="API Futebol - Widget" height="800" style="border:1px solid #F0F0F0;border-radius:0.375rem;background:transparent;width:100%;height:800px;" loading="lazy" referrerpolicy="unsafe-url" sandbox="allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation allow-popups-to-escape-sandbox"></iframe>
+    </div>
+    <section class="champions-section">
+    <div class="champions-background"></div>
+
+    <div class="champions-content">
+        <h2 class="titulo-verde">A Maior Competição: Champions League</h2>
+    <div class="columns">
+        <ul class="club-list">
+            <li><img src="https://upload.wikimedia.org/wikipedia/pt/9/98/Real_Madrid.png" class="club-icon"> Real Madrid – 14 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/commons/1/17/AC_Milan.png" class="club-icon"> AC Milan – 7 títulos</li>
+            <li><img src="https://brandlogos.net/wp-content/uploads/2025/02/liverpool_f.c.-logo_brandlogos.net_vr9dx.png" class="club-icon"> Liverpool – 6 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/FC_Bayern_München_logo_%282024%29.svg" class="club-icon"> Bayern de Munique – 6 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/pt/thumb/4/43/FCBarcelona.svg/2020px-FCBarcelona.svg.png" class="club-icon"> Barcelona – 5 títulos</li>
+        </ul>
+
+        <ul class="club-list">
+            <li><img src="https://upload.wikimedia.org/wikipedia/pt/thumb/b/b8/AFC_Ajax_Amsterdam.svg/1192px-AFC_Ajax_Amsterdam.svg.png" class="club-icon"> Ajax – 4 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" class="club-icon"> Inter de Milão – 3 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/pt/b/b6/Manchester_United_FC_logo.png" class="club-icon"> Manchester United – 3 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Juventus_FC_2017_logo.png" class="club-icon"> Juventus – 2 títulos</li>
+            <li><img src="https://upload.wikimedia.org/wikipedia/pt/thumb/d/de/Sport_Lisboa_e_Benfica.svg/2068px-Sport_Lisboa_e_Benfica.svg.png" class="club-icon"> Benfica – 2 títulos</li>
+        </ul>
+    </div>    
+    </div>
+</section>
+
+    <section class="euro-section">
+    <h2 class="titulo-verde">Eurocopa</h2>
+
+    <div class="euro-content">
+
+        <div class="euro-texto">
+            <p>
+                A Eurocopa é o principal torneio de seleções da Europa, organizado pela UEFA.
+                Criada em 1960, reúne as maiores equipes do continente e é considerada o segundo
+                torneio de seleções mais importante do mundo, atrás apenas da Copa do Mundo.
+            </p>
+
+            <h3 class="titulo-verde">Últimos 5 campeões:</h3>
+            <ul class="lista-euro">
+                <li>
+                    <img src="https://flagcdn.com/w40/es.png" alt="Espanha">Espanha – 2024</li>
+            
+                <li>
+                    <img src="https://flagcdn.com/w320/it.png" alt="Itália">Itália – 2020</li>
+                <li>
+                    <img src="https://flagcdn.com/w40/pt.png" alt="Portugal">Portugal – 2016</li>
+                <li>
+                    <img src="https://flagcdn.com/w40/es.png" alt="Espanha">Espanha – 2012</li>
+                <li>
+                    <img src="https://flagcdn.com/w40/es.png" alt="Espanha">Espanha – 2008</li>
+            </ul>
+
+        </div>
+
+        <div class="euro-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/pt/d/db/Euro2024.png" alt="Eurocopa Logo">
+        </div>
+
+    </div>
+</section>
+
+
+    <h2 class="titulo-verde">Estádios Icônicos da Europa</h2>
+
+<div class="estadios-grid">
+
+    <div class="stadium-card" data-slides='[
+        "https://images.adsttc.com/media/images/6526/e5c2/64e5/0c5f/47f3/0877/large_jpg/l35-architects-sobre-la-remodelacion-del-estadio-santiago-bernabeu-de-madrid-a-pocos-meses-de-finalizar_16.jpg?1697048007",
+        "https://www.barcelo.com/guia-turismo/wp-content/uploads/2019/03/santiago-bernabeu-1.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Estadio_Santiago_Bernabéu_-_02.jpg/2560px-Estadio_Santiago_Bernabéu_-_02.jpg"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>Santiago Bernabéu</strong><br>
+            Real Madrid<br>
+            Construído em 1947
+        </div>
+    </div>
+
+    <div class="stadium-card" data-slides='[
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Barcelona_296.JPG/1200px-Barcelona_296.JPG",
+        "https://lncimg.lance.com.br/uploads/2025/09/camp_nou_spotify_reforma_barcelona-aspect-ratio-512-320-1.jpeg",
+        "https://s1.ppllstatics.com/rc/www/multimedia/2025/06/25/camp-nou-kNTB--1200x840@RC.jpg"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>Camp Nou</strong><br>
+            Barcelona<br>
+            Construído em 1957
+        </div>
+    </div>
+
+    <div class="stadium-card" data-slides='[
+        "https://upload.wikimedia.org/wikipedia/commons/3/3d/Stretford_End%2C_Old_Trafford.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Manchester_United_Old_Trafford_%28cropped%29.jpg/1200px-Manchester_United_Old_Trafford_%28cropped%29.jpg",
+        "https://i.ebayimg.com/images/g/PU4AAOSwqAFkHbY8/s-l1200.jpg"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>Old Trafford</strong><br>
+            Manchester United<br>
+            Construído em 1910
+        </div>
+    </div>
+
+    <div class="stadium-card" data-slides='[
+        "https://upload.wikimedia.org/wikipedia/commons/e/e9/Allianz_Arena_2008-02-09.jpg",
+        "https://img.fcbayern.com/image/upload/f_auto/q_auto/t_cms-16x9-seo/v1601458426/cms/public/images/allianz-arena/stadion-innenraum/aa_haupttribuene.jpg",
+        "https://img.fcbayern.com/image/upload/f_auto/q_auto/ar_2:1,c_fill,g_custom,w_1280/v1742767432/cms/public/images/allianz-arena/Sonderbeleuchtung/240723-allianz-arena-deutschland-ducke.jpg"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>Allianz Arena</strong><br>
+            Bayern de Munique<br>
+            Construído em 2005
+        </div>
+    </div>
+
+    <div class="stadium-card" data-slides='[
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Stadio_Meazza_2021_3.jpg/1200px-Stadio_Meazza_2021_3.jpg",
+        "https://www.webuildgroup.com/_next/image/?url=https%3A%2F%2Fadmin.webuildgroup.com%2Fsites%2Fdefault%2Ffiles%2F2024-03%2FStadio_Meazza_Italia_Webuild_02_edited.jpg&w=3840&q=75",
+        "https://www.ecler.com/_next/image/?url=https%3A%2F%2Fwww.datocms-assets.com%2F70814%2F1658400746-ecler_solutions_san_siro_stadium_milan_sports_1.jpg%3Fauto%3Dformat%26w%3D1920&w=3840&q=90"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>San Siro</strong><br>
+            Milan & Inter<br>
+            Construído em 1926
+        </div>
+    </div>
+
+    <div class="stadium-card" data-slides='[
+        "https://upload.wikimedia.org/wikipedia/commons/1/13/Signal_iduna_park_stadium_dortmund_4.jpg",
+        "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/a7/78/54/photo2jpg.jpg?w=1200&h=-1&s=1",
+        "https://upload.wikimedia.org/wikipedia/commons/d/da/Dortmund_Signal_Iduna_Park_4.jpg"
+    ]'>
+        <div class="slideshow"></div>
+        <div class="stadium-info">
+            <strong>Signal Iduna Park</strong><br>
+            Borussia Dortmund<br>
+            Construído em 1974
+        </div>
+    </div>
+
+</div>
+
+
+
+</section>
+</section>
+
+    <section id="bolaDeOuro" class="section-content">
+
+    <h2 class="titulo-bola-ouro">Bola de Ouro</h2>
+
+    <div class="container-bola-ouro-info">
+
+        <div class="imagem-bola-ouro">
+            <img src="https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/09/bola-de-ouro-e1758327692717.jpg?w=1200&h=1200&crop=1" alt="Bola de Ouro">
+        </div>
+
+        <div class="texto-bola-ouro">
+            <h3>O que é a Bola de Ouro?</h3>
+            <p>
+                A Bola de Ouro é o prêmio individual mais prestigiado do futebol mundial.
+                Criada em 1956 pela revista France Football, ela reconhece o jogador que apresentou
+                o melhor desempenho no ano. Vencer a Bola de Ouro significa entrar no nível máximo da
+                história do esporte — onde apenas lendas permanecem.
+            </p>
+        </div>
+
+    </div>
+
+            <div class="paises-container">
+                <h2 class="titulo-paises">Países que mais venceram a Bola de Ouro</h2>
+            
+                <div class="paises-row">
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/ar.png" alt="Argentina">
+                        <h4>Argentina</h4>
+                        <p>8 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/fr.png" alt="França">
+                        <h4>França</h4>
+                        <p>8 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/de.png" alt="Alemanha">
+                        <h4>Alemanha</h4>
+                        <p>7 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/nl.png" alt="Holanda">
+                        <h4>Holanda</h4>
+                        <p>7 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/pt.png" alt="Portugal">
+                        <h4>Portugal</h4>
+                        <p>7 Bolas de Ouro</p>
+                    </div>
+                </div>
+            
+                <div class="paises-row">
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/br.png" alt="Brasil">
+                        <h4>Brasil</h4>
+                        <p>5 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAACuCAMAAAClZfCTAAAAGFBMVEX////IEC7FABjrvMHrub7GACLsv8TeiZFm2OqXAAABiElEQVR4nO3ayQ3DQBDEwPXqyj9jO4N6DgSzImjw3WvNOvcH9jk8cVqJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIjqc6BjfOOp+LiW6nnt249qzWOjXaHji8sR/VyIqEZWISkQlohJRiahEVCIqEZWISkQlohJRiahEVCIqEZWISkQlohJRiahEVCIqEZWISkQlohJRiagLFnXko/Gr5QvuoMM6FVOJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqERUIioRlYhKRCWiElGJqET0gkRfhpxGtcFR2mkAAAAASUVORK5CYII=" alt="Inglaterra">
+                        <h4>Inglaterra</h4>
+                        <p>5 Bolas de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/it.png" alt="Itália">
+                        <h4>Itália</h4>
+                        <p>5 Bola de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://flagcdn.com/w320/es.png" alt="Espanha">
+                        <h4>Espanha</h4>
+                        <p>4 Bola de Ouro</p>
+                    </div>
+            
+                    <div class="pais-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Flag_of_the_Soviet_Union.svg" alt="União Soviética">
+                        <h4>União Soviética</h4>
+                        <p>3 Bola de Ouro</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="top20-container">        
+            <h2 class="titulo-top20">Top 14 Vencedores da Bola de Ouro</h2>   
+            <div class="top20-lista-dupla">     
+                <div class="card-top20">
+                    <h1 class="title-bola-ouro">Bola de Ouro Masculino</h1>
+        
+                    <ul class="top20-coluna">
+                        <li><strong>1º — Lionel Messi:</strong> 8 títulos</li>
+                        <li><strong>2º — Cristiano Ronaldo:</strong> 5 títulos</li>
+                        <li><strong>3º — Johan Cruyff:</strong> 3 títulos</li>
+                        <li><strong>4º — Michel Platini:</strong> 3 títulos</li>
+                        <li><strong>5º — Marco van Basten:</strong> 3 títulos</li>
+                        <li><strong>6º — Ronaldo Fenômeno:</strong> 2 títulos</li>
+                        <li><strong>7º — Alfredo Di Stéfano:</strong> 2 títulos</li>
+                        <li><strong>8º — Franz Beckenbauer:</strong> 2 títulos</li>
+                        <li><strong>9º — Kevin Keegan:</strong> 2 títulos</li>
+                        <li><strong>10º — Karl-Heinz Rummenigge:</strong> 2 títulos</li>
+                    </ul>
+                </div>
+        
+                <div class="card-top20">
+                    <h1 class="title-bola-ouro">Bola de Ouro Feminino</h1>        
+                    <ul class="top20-coluna">
+                        <li><strong>1º — Aitana Bonmatí:</strong> 3 títulos</li>
+                        <li><strong>2º — Alexia Putellas:</strong> 2 títulos</li>
+                        <li><strong>3º — Ada Hergerberg:</strong> 1 título</li>
+                        <li><strong>4º — Megan Rapinoe:</strong> 1 título</li>
+                    </ul>
+                </div>      
+            </div>
+        </div>
+    <h2 class="titulo-bola-ouro">Super Bola de Ouro</h2>
+    
+        <div class="container-bola-ouro-info">
+    
+            <div class="imagem-bola-ouro">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Alfredo_Di_Stéfano's_Super_Ballon_d'Or_trophy,_Real_Madrid_Museum,_Madrid,_Spain_(Ank_Kumar,_Infosys_Limited)_01.jpg/250px-Alfredo_Di_Stéfano's_Super_Ballon_d'Or_trophy,_Real_Madrid_Museum,_Madrid,_Spain_(Ank_Kumar,_Infosys_Limited)_01.jpg" alt="Super Bola de Ouro">
+            </div>
+    
+            <div class="texto-bola-ouro">
+                <h3>O que é a Super Bola de Ouro?</h3>
+                <p>
+                    A Super Bola de Ouro é um prêmio excepcional, entregue apenas a jogadores que dominam o futebol por uma era inteira. 
+                    É mais raro e mais prestigioso que a Bola de Ouro comum, reconhecendo atletas com feitos únicos, impacto histórico contínuo 
+                    e desempenho tão superior que os coloca acima de todos os concorrentes de sua geração. É um prêmio reservado 
+                    a casos extraordinários e extremamente raros.
+                </p>
+            </div>
+            
+            <div class="texto-bola-ouro">
+                <h3>Quem é o ganhador da Super Bola de Ouro?</h3>
+                <p>
+                    Afroldo Di Stéfano foi o único jogador a receber a Super Bola de Ouro, um prêmio concedido pela revista France Football em 1989
+                    para eleger o melhor jogador de futebol das três decadas anteriores. Ele venceu a premiação em uma votação que envolveu
+                    jornalistas e vencedores da bola de ouro. A Próxima Super Bola de Ouro vai ser entregue em 2029, será uma disputa acirrada
+                    entre jogadores históricos com Lionel Messi apontado como favorito.
+                </p>
+            </div>
+
+            <div class="imagem-super-bola-ouro">
+                <img src="https://c.files.bbci.co.uk/DF12/production/_114060175_gettyimages-451803678.jpg" alt="Vencedor Super Bola de Ouro">
+            </div>
+        </div>
+    </div>
+    </section>   
+    </main>
+
+    <footer>
+        <ul>
+            <li>
+                <a href="https://github.com/ppawllik" target="_blank" rel="noopener noreferrer">GitHib</a>
+            </li>
+            <li>
+                <a href="https://www.alura.com.br/promocao/awin_10EstudeAlurax?utm_source=awin&utm_medium=site&utm_term=1042425&utm_id=gx-br-awin-alura-ssd&aw_affid=1042425&awc=23465_1763713375_4dc66f42cb0e764f5151f63638960467" target="_blank" rel="noopener noreferrer">Alura</a>
+            </li>
+            <i>
+                <a href="https://cursos.alura.com.br/imersao/imersao-dev-google" target="_blank" rel="noopener noreferrer">Imersão Dev</a>
+            </i>
+        </ul>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

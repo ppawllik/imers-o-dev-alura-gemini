@@ -1,0 +1,414 @@
+[
+    { "liveServer.settings.port": 5501 
+    },
+  {
+    "titulo": "Pelé",
+    "descricao": "Edson Arantes do Nascimento, o Rei do Futebol. Venceu 3 Copas do Mundo (1958, 1962, 1970) e marcou mais de 1000 gols.",
+    "tags": "rei santos brasil 10 camisa masculino"
+  },
+  {
+    "titulo": "Zinedine Zidane",
+    "descricao": "Maestro francês, campeão da Copa do Mundo de 1998 e ídolo do Real Madrid. Considerado um dos meio-campistas mais elegantes e decisivos da história.",
+    "tags": "frança real madrid juventus copa 1998 tecnico maestro"
+  },
+  {
+    "titulo": "Marta",
+    "descricao": "A Rainha do Futebol. Eleita 6 vezes a melhor jogadora do mundo pela FIFA. Maior artilheira da história das Copas.",
+    "tags": "rainha brasil feminino 10 orlando seleção"
+  },
+  {
+    "titulo": "Lionel Messi",
+    "descricao": "A lenda argentina. Vencedor da Copa de 2022 e recordista de Bolas de Ouro.",
+    "tags": "argentina barcelona psg miami canhoto goat"
+  },
+  {
+    "titulo": "Bola de Ouro",
+    "descricao": "Prêmio anual entregue pela revista France Football ao melhor jogador da temporada.",
+    "tags": "premio trofeu melhor mundo"
+  },
+  {
+    "titulo": "Copa do Mundo",
+    "descricao": "O maior torneio de futebol do planeta. O Brasil é o maior campeão com 5 títulos.",
+    "tags": "torneio fifa selecoes mundial"
+  },
+  {
+    "titulo": "Diego Maradona",
+    "descricao": "O 'Pibe de Oro', lenda argentina e campeão da Copa do Mundo de 1986. Conhecido por sua habilidade e o gol 'Mão de Deus'.",
+    "tags": "argentina napoli copa 1986 canhoto deus"
+  },
+  {
+    "titulo": "Johan Cruyff",
+    "descricao": "Ícone holandês do 'Futebol Total'. Três vezes Bola de Ouro e peça chave no Ajax e Barcelona.",
+    "tags": "holanda ajax barcelona futebol total 14"
+  },
+  {
+    "titulo": "Ronaldo Fenômeno",
+    "descricao": "O 'Fenômeno' brasileiro. Duas vezes campeão da Copa do Mundo (1994, 2002) e um dos maiores atacantes da história.",
+    "tags": "brasil inter milan real madrid copa 1994 2002 fenomeno atacante"
+  },
+  {
+    "titulo": "Franz Beckenbauer",
+    "descricao": "O 'Kaiser', lenda alemã. Campeão da Copa do Mundo como jogador e técnico, revolucionou a posição de líbero.",
+    "tags": "alemanha bayern munich kaiser libero copa mundo"
+  },
+  {
+    "titulo": "Real Madrid",
+    "descricao": "O maior clube da Europa. Recordista de Champions League e símbolo de domínio continental.",
+    "tags": "espanha europa champions maior clube"
+  },
+  {
+    "titulo": "Barcelona",
+    "descricao": "Clube que revolucionou o futebol com o estilo tiki-taka. Formador de grandes lendas como Messi e Xavi.",
+    "tags": "espanha barça tiki-taka messi europa"
+  },
+  {
+    "titulo": "Bayern de Munique",
+    "descricao": "Gigante alemão, hegemônico na Bundesliga e campeão múltiplo da Champions League.",
+    "tags": "alemanha bundesliga europa gigante"
+  },
+  {
+    "titulo": "Liverpool",
+    "descricao": "Um dos maiores clubes ingleses, famoso por sua história na Champions e pelo hino 'You'll Never Walk Alone'.",
+    "tags": "inglaterra europa champions ynwa"
+  },
+  {
+    "titulo": "Manchester United",
+    "descricao": "Clube lendário da Inglaterra. Dominou os anos 90 e 2000 sob Alex Ferguson.",
+    "tags": "inglaterra europa premier league ferguson"
+  },
+  {
+    "titulo": "Juventus",
+    "descricao": "A maior campeã da Itália. História rica e vários craques lendários passaram pelo clube.",
+    "tags": "italia serie a europa"
+  },
+  {
+    "titulo": "Milan",
+    "descricao": "Um dos maiores clubes do mundo e múltiplo campeão da Champions League.",
+    "tags": "italia milan europa champions"
+  },
+  {
+    "titulo": "PSG",
+    "descricao": "Domina o futebol francês e marcou a era recente com grandes estrelas mundiais.",
+    "tags": "frança europa neymar mbappe"
+  },
+  {
+    "titulo": "Flamengo",
+    "descricao": "Maior torcida do Brasil e potência nacional e continental. Bicampeão da Libertadores.",
+    "tags": "brasil rio maior torcida libertadores mengo"
+  },
+  {
+    "titulo": "Corinthians",
+    "descricao": "Uma das maiores torcidas do país. Campeão mundial e libertadores em 2012.",
+    "tags": "brasil sp timao torcida mundial libertadores"
+  },
+  {
+    "titulo": "São Paulo",
+    "descricao": "Tricampeão mundial e tricampeão da Libertadores. Um dos clubes mais vencedores do Brasil.",
+    "tags": "brasil sp tricolor mundial libertadores"
+  },
+  {
+    "titulo": "Santos",
+    "descricao": "O clube de Pelé. Dono de uma das maiores histórias do futebol mundial.",
+    "tags": "brasil pele santos peixao rei"
+  },
+  {
+    "titulo": "Palmeiras",
+    "descricao": "Campeão recente da Libertadores e referência em gestão e competitividade no Brasil.",
+    "tags": "brasil sp verdão libertadores"
+  },
+  {
+    "titulo": "Grêmio",
+    "descricao": "Clube tradicional do sul e campeão múltiplo da Libertadores.",
+    "tags": "brasil gremio sul libertadores"
+  },
+  {
+    "titulo": "Internacional",
+    "descricao": "Rival do Grêmio e campeão da Libertadores e Mundial em 2006.",
+    "tags": "brasil inter sul libertadores mundial"
+  },
+  {
+    "titulo": "Ronaldinho Gaúcho",
+    "descricao": "Um dos jogadores mais habilidosos da história. Bola de Ouro de 2005 e ídolo mundial.",
+    "tags": "brasil barcelona milan habilidade drible magia"
+  },
+  {
+    "titulo": "Rivaldo",
+    "descricao": "Craque brasileiro, Bola de Ouro de 1999 e campeão mundial em 2002.",
+    "tags": "brasil barcelona copa 2002 bola ouro"
+  },
+  {
+    "titulo": "Romário",
+    "descricao": "Gênio brasileiro, decisivo na Copa de 1994. Um dos maiores finalizadores de todos os tempos.",
+    "tags": "brasil vasco barcelona copa 1994 baixinho"
+  },
+  {
+    "titulo": "Kylian Mbappé",
+    "descricao": "Fenômeno francês. Campeão mundial em 2018 e referência da nova geração.",
+    "tags": "frança psg atacante rapido nova geração"
+  },
+  {
+    "titulo": "Neymar",
+    "descricao": "Gênio brasileiro contemporâneo. Ídolo da seleção e um dos maiores talentos do século XXI. O Príncipe que não virou Rei",
+    "tags": "brasil santos barcelona psg camisa10"
+  },
+  {
+    "titulo": "Maracanã",
+    "descricao": "Um dos estádios mais famosos do mundo. Palco de finais de Copa do Mundo e ícone do futebol brasileiro.",
+    "tags": "brasil rio maracana estadio copa icone"
+  },
+  {
+    "titulo": "Camp Nou",
+    "descricao": "Casa do Barcelona e um dos maiores estádios da Europa.",
+    "tags": "barcelona espanha campnou europa estádio"
+  },
+  {
+    "titulo": "Santiago Bernabéu",
+    "descricao": "Estádio do Real Madrid. Berço de grandes títulos da Champions.",
+    "tags": "real madrid espanha bernabeu europa"
+  },
+  {
+    "titulo": "Wembley",
+    "descricao": "Estádio mais icônico da Inglaterra e palco de grandes finais.",
+    "tags": "inglaterra europa wembley final estadio"
+  },
+  {
+    "titulo": "Allianz Arena",
+    "descricao": "Estádio do Bayern de Munique, famoso pelo design iluminado.",
+    "tags": "bayern alemanha europa allianz arena"
+  },
+  {
+    "titulo": "Impedimento",
+    "descricao": "Regra que invalida jogadas quando o atacante está à frente da linha defensiva no momento do passe.",
+    "tags": "regra var impedido futebol"
+  },
+  {
+    "titulo": "VAR",
+    "descricao": "Árbitro de vídeo usado para revisar lances importantes de forma tecnológica.",
+    "tags": "var video arbitro revisão tecnologia futebol"
+  },
+  {
+    "titulo": "Tiki-Taka",
+    "descricao": "Estilo de jogo baseado em posse de bola, toques rápidos e movimentação constante.",
+    "tags": "barcelona espanha tiki-taka estilo posse"
+  },
+  {
+    "titulo": "Catenaccio",
+    "descricao": "Tática defensiva italiana, famosa pela marcação forte e contra-ataques rápidos.",
+    "tags": "italia tática defesa catenaccio"
+  },
+  {
+    "titulo": "Hat-trick",
+    "descricao": "Quando um jogador marca três gols na mesma partida.",
+    "tags": "gols três hat trick futebol artilheiro"
+  },
+  {
+    "titulo": "Erling Haaland",
+    "descricao": "O artilheiro norueguês do Manchester City, conhecido pela força e faro de gol.",
+    "tags": "haaland city noruega atacante goleador"
+  },
+  {
+    "titulo": "Vinícius Júnior",
+    "descricao": "Estrela brasileira do Real Madrid, driblador e decisivo.",
+    "tags": "vini jr brasil real madrid atacante drible"
+  },
+  {
+    "titulo": "Jude Bellingham",
+    "descricao": "Meio-campista inglês do Real Madrid, destaque pela maturidade e protagonismo.",
+    "tags": "bellingham inglaterra real madrid meio campo"
+  },
+  {
+    "titulo": "Mohamed Salah",
+    "descricao": "Craque egípcio do Liverpool, conhecido por velocidade e precisão.",
+    "tags": "salah egito liverpool atacante rapido"
+  },
+  {
+    "titulo": "Kevin De Bruyne",
+    "descricao": "Um dos melhores meio-campistas do mundo, referência no passe e visão de jogo.",
+    "tags": "belgica city meia passe visão"
+  },
+  {
+    "titulo": "Brasil",
+    "descricao": "A seleção mais vitoriosa da história. Pentacampeã mundial com 5 títulos (1958, 1962, 1970, 1994, 2002). Famosa pelo futebol arte.",
+    "tags": "brasil seleção copa pentacampeão cinco títulos canarinho"
+  },
+  {
+    "titulo": "Alemanha",
+    "descricao": "Quatro vezes campeã do mundo (1954, 1974, 1990, 2014). Reconhecida pela organização e força competitiva.",
+    "tags": "alemanha seleção quatro títulos manschaft copa"
+  },
+  {
+    "titulo": "Itália",
+    "descricao": "Também tetracampeã mundial com 4 títulos (1934, 1938, 1982, 2006). Marcada por seu estilo tático.",
+    "tags": "italia seleção quatro títulos azzurra copa"
+  },
+  {
+    "titulo": "Argentina",
+    "descricao": "Tricampeã mundial (1978, 1986, 2022). Casa de lendas como Maradona e Messi.",
+    "tags": "argentina seleção três títulos albiceleste copa"
+  },
+  {
+    "titulo": "França",
+    "descricao": "Bicampeã mundial (1998, 2018). Uma das maiores forças do futebol moderno.",
+    "tags": "frança seleção dois títulos les bleus"
+  },
+  {
+    "titulo": "Uruguai",
+    "descricao": "Bicampeão mundial (1930, 1950). A primeira seleção campeã da história.",
+    "tags": "uruguai seleção copa dois títulos celeste"
+  },
+  {
+    "titulo": "Espanha",
+    "descricao": "Campeã mundial em 2010, auge da era tiki-taka.",
+    "tags": "espanha seleção copa tiki taka campeão"
+  },
+  {
+    "titulo": "Inglaterra",
+    "descricao": "Campeã mundial em 1966. A terra onde o futebol moderno nasceu.",
+    "tags": "inglaterra seleção copa 1966"
+  },
+  {
+    "titulo": "Eusébio",
+    "descricao": "A lenda portuguesa. Artilheiro da Copa de 1966 e símbolo do Benfica.",
+    "tags": "eusebio portugal benfica pantera negra copa 1966"
+  },
+  {
+    "titulo": "Lev Yashin",
+    "descricao": "O único goleiro a vencer a Bola de Ouro (1963). Conhecido como 'Aranha Negra'.",
+    "tags": "yashin russia goleiro bola de ouro aranha negra"
+  },
+  {
+    "titulo": "Bobby Charlton",
+    "descricao": "Ícone inglês. Campeão mundial em 1966 e um dos maiores do Manchester United.",
+    "tags": "charlton inglaterra united 1966 copa"
+  },
+  {
+    "titulo": "Ferenc Puskás",
+    "descricao": "O gênio húngaro. Ídolo do Real Madrid e capitão da Hungria dourada dos anos 50.",
+    "tags": "puskas hungria real madrid artilheiro"
+  },
+  {
+    "titulo": "Marco van Basten",
+    "descricao": "Lenda holandesa. Três vezes Bola de Ouro e autor de um dos gols mais famosos da Euro.",
+    "tags": "van basten holanda milan bola de ouro atacante"
+  },
+  {
+    "titulo": "Michel Platini",
+    "descricao": "Craque francês. Tricampeão consecutivo da Bola de Ouro (1983–85).",
+    "tags": "platini frança juventus bola de ouro"
+  },
+  {
+    "titulo": "Gerd Müller",
+    "descricao": "O 'Bombardeiro'. Artilheiro alemão histórico e campeão mundial de 1974.",
+    "tags": "gerd muller alemanha bayern artilheiro copa 1974"
+  },
+  {
+    "titulo": "Jairzinho",
+    "descricao": "O 'Furacão'. Marcou em todos os jogos da Copa de 1970, algo único na história.",
+    "tags": "jairzinho brasil copa 1970 furacão"
+  },
+  {
+    "titulo": "Zico",
+    "descricao": "O 'Galinho'. Ídolo do Flamengo e um dos maiores camisas 10 da história.",
+    "tags": "zico flamengo brasil galinho 10"
+  },
+  {
+    "titulo": "Alfredo Di Stéfano",
+    "descricao": "Uma das maiores lendas do futebol mundial. Ídolo do Real Madrid, onde conquistou cinco Champions seguidas. Jogador completo e dominante.",
+    "tags": "di stefano real madrid lenda argentina genio"
+  },
+  {
+    "titulo": "Rivelino",
+    "descricao": "Um dos maiores camisas 10 do Brasil. Famoso pelos dribles, chute potente e o clássico elástico. Campeão mundial em 1970.",
+    "tags": "rivelino brasil 1970 corinthians fluminense elastico"
+  },
+  {
+    "titulo": "Sócrates",
+    "descricao": "Craque intelectual e líder da democracia corinthiana. Estilo elegante, passes perfeitos e grande visão de jogo.",
+    "tags": "socrates brasil corinthians meia democracia"
+  },
+  {
+    "titulo": "Paolo Maldini",
+    "descricao": "Símbolo do Milan. Um dos maiores defensores da história, jogando em alto nível por mais de duas décadas.",
+    "tags": "maldini milan italia defensor lenda"
+  },
+  {
+    "titulo": "Johan Cruyff (técnico)",
+    "descricao": "Transformou o Barcelona moderno. Criou a base do tiki-taka e formou a geração que dominaria o mundo.",
+    "tags": "cruyff técnico barcelona tiki taka lenda"
+  },
+  {
+    "titulo": "Gigi Riva",
+    "descricao": "Ícone italiano e maior artilheiro da Azzurra. Símbolo do Cagliari.",
+    "tags": "riva italia atacante lenda"
+  },
+  {
+    "titulo": "Estádio do Wembley",
+    "descricao": "O 'Templo do Futebol' inglês. Palco de grandes decisões, incluindo a final da Copa de 1966.",
+    "tags": "wembley inglaterra londres estádio"
+  },
+  {
+    "titulo": "San Siro",
+    "descricao": "Compartilhado por Milan e Inter. Um dos templos do futebol italiano.",
+    "tags": "san siro milan inter italia estádio"
+  },
+  {
+    "titulo": "La Bombonera",
+    "descricao": "Estádio do Boca Juniors, famoso pela atmosfera única e arquibancadas vibrantes.",
+    "tags": "bombonera boca juniors argentina estádio"
+  },
+  {
+    "titulo": "Estádio Azteca",
+    "descricao": "Local da 'Mão de Deus' e do 'Gol do Século' de Maradona. Sediou duas finais de Copa.",
+    "tags": "azteca mexico maradona copa estádio"
+  },
+  {
+    "titulo": "Rinus Michels",
+    "descricao": "Criador do 'Futebol Total'. Revolucionou o esporte com a Holanda e comandou Cruyff no Ajax.",
+    "tags": "rinus michels holanda futebol total técnico ajax"
+  },
+  {
+    "titulo": "Telê Santana",
+    "descricao": "Técnico da Seleção de 1982 e 1986. Famoso pelo futebol ofensivo e elegante. Ídolo do São Paulo campeão mundial.",
+    "tags": "telê santana brasil são paulo 1982 técnico"
+  },
+    {
+    "titulo": "Seleção do Brasil",
+    "descricao": "A maior campeã da história: 5 Copas (1958, 1962, 1970, 1994, 2002).",
+    "tags": "brasil seleção copa"
+  },
+  {
+    "titulo": "Seleção da Alemanha",
+    "descricao": "4 Copas (1954, 1974, 1990, 2014). Potência histórica.",
+    "tags": "alemanha seleção copa"
+  },
+  {
+    "titulo": "Seleção da Itália",
+    "descricao": "4 Copas (1934, 1938, 1982, 2006).",
+    "tags": "italia seleção copa"
+  },
+  {
+    "titulo": "Seleção da Argentina",
+    "descricao": "3 Copas (1978, 1986, 2022).",
+    "tags": "argentina seleção copa"
+  },
+  {
+    "titulo": "Seleção da França",
+    "descricao": "2 Copas (1998, 2018).",
+    "tags": "frança seleção copa"
+  },
+  {
+    "titulo": "Seleção do Uruguai",
+    "descricao": "2 Copas (1930, 1950).",
+    "tags": "uruguai seleção copa"
+  },
+  {
+    "titulo": "Libertadores",
+    "descricao": "A maior competição de clubes da América do Sul.",
+    "tags": "america do sul libertadores conmebol"
+  },
+  {
+    "titulo": "Série A",
+    "descricao": "O lendário campeonato italiano.",
+    "tags": "italia serie a"
+  }
+]
